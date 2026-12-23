@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sami y las Aventuras de las Sílabas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sky: #fff8e7;
+      --primary: #ff6b6b;
+      --primary-dark: #e04848;
+      --secondary: #4ecdc4;
+      --secondary-dark: #2ea89f;
+      --accent: #ffd93d;
+      --accent-dark: #e5b800;
+      --purple: #845ec2;
+      --purple-dark: #633da1;
+      --green: #4ade80;
+      --green-dark: #22c55e;
+      --text: #2d3142;
+      --card: #ffffff;
+      --radius: 26px;
+      --shadow: 0 10px 0 rgba(45, 49, 66, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 15%, #ffe69a 0%, transparent 25%),
+        radial-gradient(circle at 90% 10%, #c8f7f3 0%, transparent 28%),
+        radial-gradient(circle at 85% 85%, #ffd6e0 0%, transparent 28%),
+        radial-gradient(circle at 15% 80%, #e0d4ff 0%, transparent 25%),
+        var(--bg-sky);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand, button { font-family: 'Fredoka', sans-serif; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px solid var(--accent);
+      padding: 12px 20px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--purple);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .nav-btn {
+      border: none;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #f1f5f9;
+      color: var(--text);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .nav-btn:hover { transform: translateY(-2px); background: #ffe8a3; }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+
+    .stars-pill {
+      background: #fff3b0;
+      border: 3px solid var(--accent-dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #9a6700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 28px 18px 70px; }
+
+    .section { display: none; animation: popIn 0.35s ease; }
+    .section.active { display: block; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .btn:active { transform: translateY(4px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 0 var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #fff; box-shadow: 0 6px 0 var(--secondary-dark); }
+    .btn-accent { background: var(--accent); color: var(--text); box-shadow: 0 6px 0 var(--accent-dark); }
+    .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 6px 0 var(--purple-dark); }
+
+    .hero {
+      background: var(--card);
+      border-radius: 34px;
+      padding: 36px;
+      border: 5px solid #ffd93d;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #e0f7fa;
+      color: #007b83;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.1;
+      color: var(--purple);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 1.15rem; line-height: 1.6; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-art { text-align: center; animation: float 3.2s ease-in-out infinite; }
+
+    .hero-cover-img {
+      width: auto;
+      max-width: 100%;
+      max-height: 460px;
+      height: auto;
+      object-fit: contain;
+      background: #fff9e6;
+      border-radius: 26px;
+      border: 4px solid var(--accent);
+      box-shadow: 0 8px 0 rgba(45, 49, 66, 0.12);
+      display: inline-block;
+    }
+
+    .quick-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .quick-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+      border: 4px solid transparent;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s;
+    }
+
+    .quick-card:hover { transform: translateY(-6px) rotate(-1deg); }
+    .quick-card.c1 { border-color: #ff6b6b; }
+    .quick-card.c2 { border-color: #4ecdc4; }
+    .quick-card.c3 { border-color: #ffd93d; }
+    .quick-card.c4 { border-color: #845ec2; }
+    .quick-icon { font-size: 2.6rem; margin-bottom: 8px; }
+
+    .panel {
+      background: var(--card);
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 5px solid #e2e8f0;
+    }
+
+    .section-title { text-align: center; margin-bottom: 24px; }
+    .section-title h2 { font-size: 2.1rem; color: var(--purple); }
+    .section-title p { font-size: 1.08rem; color: #525866; }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .story-image {
+      background: linear-gradient(135deg, #e0f7fa, #fff3cd);
+      border-radius: 26px;
+      padding: 16px;
+      border: 4px dashed var(--secondary);
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .story-image img {
+      width: auto;
+      max-width: 100%;
+      max-height: 520px;
+      height: auto;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 18px;
+      display: block;
+    }
+
+    .fallback-art {
+      padding: 46px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      width: 100%;
+    }
+
+    .fallback-art .emojis { font-size: 4.2rem; margin-bottom: 10px; }
+    .fallback-art .hint { font-size: 0.92rem; color: #525866; font-weight: 700; }
+
+    .scene-badge {
+      display: inline-block;
+      background: var(--purple);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .story-text h3 { font-size: 1.7rem; color: var(--primary); margin-bottom: 12px; }
+    .story-text p { font-size: 1.18rem; line-height: 1.75; margin-bottom: 18px; }
+
+    .scene-audio-box {
+      background: #f8fafc;
+      border: 3px solid var(--secondary);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .scene-audio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .audio-note {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    .syl {
+      display: inline-block;
+      background: #fff3b0;
+      color: #b45309;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 10px;
+      border-bottom: 3px solid #f59e0b;
+    }
+
+    .story-controls {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dots { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+    }
+    .dot.active { background: var(--primary); transform: scale(1.3); }
+
+    .audio-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #fff5d6, #e6fffa);
+      border: 5px solid var(--secondary);
+      border-radius: 30px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .wave-bars {
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .bar { width: 10px; height: 18px; border-radius: 99px; background: var(--purple); transition: height 0.2s; }
+    .wave-bars.playing .bar { animation: wave 0.8s ease-in-out infinite alternate; }
+    .wave-bars.playing .bar:nth-child(2) { animation-delay: 0.1s; background: var(--primary); }
+    .wave-bars.playing .bar:nth-child(3) { animation-delay: 0.25s; background: var(--secondary); }
+    .wave-bars.playing .bar:nth-child(4) { animation-delay: 0.4s; background: var(--accent-dark); }
+    .wave-bars.playing .bar:nth-child(5) { animation-delay: 0.15s; background: var(--purple); }
+    .wave-bars.playing .bar:nth-child(6) { animation-delay: 0.35s; background: var(--primary); }
+    .wave-bars.playing .bar:nth-child(7) { animation-delay: 0.5s; background: var(--secondary); }
+
+    @keyframes wave {
+      from { height: 14px; }
+      to { height: 54px; }
+    }
+
+    .audio-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0; }
+    .upload-box {
+      margin-top: 22px;
+      padding: 16px;
+      background: #fff;
+      border-radius: 20px;
+      border: 3px dashed var(--purple);
+    }
+
+    .quiz-box { max-width: 720px; margin: 0 auto; }
+    .quiz-question { font-size: 1.45rem; font-family: 'Fredoka', sans-serif; color: var(--text); margin: 14px 0 20px; text-align: center; }
+    .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .opt-btn {
+      background: #f8fafc;
+      border: 4px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 16px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+
+    .opt-btn:hover { transform: translateY(-3px); border-color: var(--purple); background: #f3e8ff; }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--green-dark); color: #166534; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--primary-dark); color: #991b1b; }
+    .feedback { margin-top: 18px; text-align: center; font-size: 1.2rem; font-weight: 800; min-height: 32px; }
+
+    .games-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .games-tabs .btn.active-game { outline: 4px solid var(--text); transform: translateY(-2px); }
+
+    .game-area {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fffbeb;
+      border: 4px solid var(--accent);
+      border-radius: 26px;
+      padding: 26px;
+      text-align: center;
+    }
+
+    .word-display { font-family: 'Fredoka', sans-serif; font-size: 2.4rem; letter-spacing: 2px; color: var(--purple); margin: 14px 0 22px; }
+    .tile-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+
+    .syllable-tile {
+      border: none;
+      background: var(--secondary);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--secondary-dark);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .syllable-tile:hover { transform: translateY(-3px); }
+    .syllable-tile.used { opacity: 0.35; pointer-events: none; }
+
+    .answer-slots {
+      min-height: 62px;
+      background: #fff;
+      border: 3px dashed var(--purple);
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .slot-chip {
+      background: var(--primary);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      padding: 8px 18px;
+      border-radius: 14px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall 2.2s linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    @media (max-width: 820px) {
+      .hero, .story-layout { grid-template-columns: 1fr; }
+      .hero { padding: 24px; text-align: center; }
+      .hero-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand" onclick="showSection('inicio')">
+        <div class="brand-badge">🐰</div>
+        <span>Sami y las Sílabas</span>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" data-tab="inicio" onclick="showSection('inicio')">🏠 Inicio</button>
+        <button class="nav-btn" data-tab="cuento" onclick="showSection('cuento', { autoplay: true })">📖 Cuento</button>
+        <button class="nav-btn" data-tab="audio" onclick="showSection('audio')">🎧 Audio</button>
+        <button class="nav-btn" data-tab="preguntas" onclick="showSection('preguntas')">❓ Preguntas</button>
+        <button class="nav-btn" data-tab="juegos" onclick="showSection('juegos')">🎮 Juegos</button>
+      </nav>
+
+      <div class="stars-pill">⭐ <span id="starCount">0</span> estrellas</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio" class="section active">
+      <div class="hero">
+        <div>
+          <div class="hero-tag">✨ Cuento Interactivo para Niños</div>
+          <h1><span>Sami</span> y las Aventuras de las <span>Sílabas</span></h1>
+          <p>
+            Acompaña al conejito <strong>Sami</strong> en su viaje a la <strong>Ciudad de las Letras</strong> para reencontrarse con su hermana <strong>Killa</strong>, superando los retos de <strong>Sayri</strong> y el oso <strong>Illary</strong>.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showSection('cuento', { autoplay: true })">📖 Leer el Cuento</button>
+            <button class="btn btn-secondary" onclick="showSection('audio')">🎧 Audio Completo</button>
+            <button class="btn btn-purple" onclick="showSection('juegos')">🎮 ¡A Jugar!</button>
+          </div>
+        </div>
+
+        <div class="hero-art" id="heroArt">
+          <img
+            src="assets/portada.jpeg"
+            alt="Portada de Sami y las Aventuras de las Sílabas"
+            class="hero-cover-img"
+            onerror="renderCoverFallback()"
+          />
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-card c1" onclick="showSection('cuento', { autoplay: true })">
+          <div class="quick-icon">📚</div>
+          <h3>Lee el Cuento</h3>
+          <p>9 escenas con audio por escena y tus fotos.</p>
+        </div>
+        <div class="quick-card c2" onclick="showSection('audio')">
+          <div class="quick-icon">🔊</div>
+          <h3>Audio Completo</h3>
+          <p>Escucha la narración completa del cuento.</p>
+        </div>
+        <div class="quick-card c3" onclick="showSection('preguntas')">
+          <div class="quick-icon">⭐</div>
+          <h3>Responde Preguntas</h3>
+          <p>Gana estrellas por cada respuesta correcta.</p>
+        </div>
+        <div class="quick-card c4" onclick="showSection('juegos')">
+          <div class="quick-icon">🧩</div>
+          <h3>4 Juegos de Sílabas</h3>
+          <p>Completa, ordena, cuenta y caza intrusas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUENTO -->
+    <section id="cuento" class="section">
+      <div class="panel">
+        <div class="section-title">
+          <h2>📖 El Cuento de Sami</h2>
+          <p>Al iniciar o cambiar de escena se reproduce el audio grabado correspondiente.</p>
+        </div>
+
+        <div class="story-layout">
+          <div class="story-image" id="storyImage"></div>
+          <div class="story-text">
+            <span class="scene-badge" id="sceneBadge">Escena 1 de 9</span>
+            <h3 id="sceneTitle"></h3>
+            <p id="sceneBody"></p>
+
+            <div class="scene-audio-box">
+              <div style="font-weight: 800; color: var(--purple);">🎙️ Audio de la escena</div>
+              <audio id="sceneAudio" controls preload="metadata" style="width: 100%; margin-top: 8px;"></audio>
+              <div class="scene-audio-actions">
+                <button class="btn btn-secondary" onclick="playCurrentSceneAudio()">▶ Reproducir escena</button>
+                <button class="btn btn-accent" onclick="stopSceneAudio()">⏹ Detener</button>
+              </div>
+              <div class="audio-note" id="sceneAudioStatus">Listo para reproducir.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-controls">
+          <button class="btn btn-accent" id="prevBtn" onclick="changeScene(-1)">⬅ Anterior</button>
+          <div class="dots" id="storyDots"></div>
+          <button class="btn btn-primary" id="nextBtn" onclick="changeScene(1)">Siguiente ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIO -->
+    <section id="audio" class="section">
+      <div class="panel">
+        <div class="section-title">
+          <h2>🎧 Rincón del Audio Completo</h2>
+          <p>Escucha la grabación completa del cuento (<code>assets/audio-sami.mpeg</code>).</p>
+        </div>
+
+        <div class="audio-card">
+          <h3>🎙️ Sami y las Aventuras de las Sílabas</h3>
+          <p id="audioStatus">Listo para reproducir el cuento completo.</p>
+
+          <div class="wave-bars" id="waveBars">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+
+          <audio id="fullStoryAudio" controls preload="metadata" style="width: 100%; margin: 12px 0;">
+            <source src="assets/audio-samy.mpeg" type="audio/mpeg" />
+            Tu navegador no soporta audio HTML5.
+          </audio>
+
+          <div class="audio-controls">
+            <button class="btn btn-primary" onclick="playFullStoryAudio()">▶ Reproducir cuento completo</button>
+            <button class="btn btn-accent" onclick="stopFullStoryAudio()">⏹ Detener</button>
+          </div>
+
+          <div class="upload-box">
+            <p style="font-weight: 800; margin-bottom: 8px;">🎵 ¿Quieres probar otro archivo de audio completo? Súbelo aquí:</p>
+            <input type="file" id="audioUpload" accept="audio/*" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS -->
+    <section id="preguntas" class="section">
+      <div class="panel">
+        <div class="section-title">
+          <h2>❓ Preguntas del Cuento</h2>
+          <p>Elige la respuesta correcta y gana estrellas.</p>
+        </div>
+
+        <div class="quiz-box">
+          <div style="text-align: center; font-weight: 800; color: var(--purple);" id="quizProgress"></div>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="feedback" id="quizFeedback"></div>
+          <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">Siguiente Pregunta ➡</button>
+            <button class="btn btn-purple" id="restartQuizBtn" style="display:none;" onclick="restartQuiz()">🔄 Jugar de nuevo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUEGOS -->
+    <section id="juegos" class="section">
+      <div class="panel">
+        <div class="section-title">
+          <h2>🎮 Juegos Interactivos</h2>
+          <p>¡Diviértete con los 4 juegos de sílabas de la aventura de Sami!</p>
+        </div>
+
+        <div class="games-tabs">
+          <button class="btn btn-primary active-game" data-game="complete" onclick="switchGame('complete')">🧩 Completa</button>
+          <button class="btn btn-secondary" data-game="order" onclick="switchGame('order')">🔤 Ordena</button>
+          <button class="btn btn-accent" data-game="count" onclick="switchGame('count')">👏 Cuenta Sílabas</button>
+          <button class="btn btn-purple" data-game="odd" onclick="switchGame('odd')">🕵️ Sílaba Intrusa</button>
+        </div>
+
+        <!-- Juego 1 -->
+        <div class="game-area" id="gameComplete">
+          <h3>¿Qué sílaba falta?</h3>
+          <div style="font-size: 3.4rem; margin-top: 10px;" id="compEmoji"></div>
+          <div class="word-display" id="compWord"></div>
+          <div class="tile-row" id="compChoices"></div>
+          <div class="feedback" id="compFeedback"></div>
+          <button class="btn btn-accent" style="margin-top: 14px;" onclick="nextCompleteWord()">Otra palabra ➡</button>
+        </div>
+
+        <!-- Juego 2 -->
+        <div class="game-area" id="gameOrder" style="display:none;">
+          <h3>Ordena las sílabas para formar la palabra</h3>
+          <div style="font-size: 3.4rem; margin-top: 10px;" id="orderEmoji"></div>
+          <div class="answer-slots" id="orderSlots"></div>
+          <div class="tile-row" id="orderChoices"></div>
+          <div class="feedback" id="orderFeedback"></div>
+          <div style="margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-accent" onclick="resetOrderWord()">🔄 Borrar</button>
+            <button class="btn btn-primary" onclick="nextOrderWord()">Siguiente ➡</button>
+          </div>
+        </div>
+
+        <!-- Juego 3 -->
+        <div class="game-area" id="gameCount" style="display:none;">
+          <h3>¿Cuántas palmadas o saltos tiene?</h3>
+          <div style="font-size: 3.4rem; margin-top: 10px;" id="countEmoji"></div>
+          <div class="word-display" id="countWord"></div>
+          <div class="tile-row" id="countChoices"></div>
+          <div class="feedback" id="countFeedback"></div>
+          <button class="btn btn-accent" style="margin-top: 14px;" onclick="nextCountWord()">Siguiente reto ➡</button>
+        </div>
+
+        <!-- Juego 4 -->
+        <div class="game-area" id="gameOdd" style="display:none;">
+          <h3>Encuentra la sílaba intrusa</h3>
+          <div style="font-size: 3.4rem; margin-top: 10px;" id="oddEmoji"></div>
+          <p id="oddHint" style="font-weight: 800; color: #525866; margin-top: 8px;"></p>
+          <div class="tile-row" id="oddChoices"></div>
+          <div class="feedback" id="oddFeedback"></div>
+          <button class="btn btn-accent" style="margin-top: 14px;" onclick="nextOddWord()">Otro reto ➡</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const storyScenes = [
+      {
+        badge: "Escena 1 de 9",
+        title: "El inicio del viaje",
+        html: `El conejito Sami está muy emocionado. Hoy viaja a la gran Ciudad de las Letras para reencontrarse con su querida hermana Killa. Ajusta su pequeña mochila, consulta su mapa mágico y se pone en marcha dando alegres brincos por el camino.`,
+        img: "assets/escena-1.jpeg",
+        audio: "assets/escena-1.MP3",
+        emoji: "🐰🗺️🎒"
+      },
+      {
+        badge: "Escena 2 de 9",
+        title: "La voz en el árbol frutal",
+        html: `Mientras avanza feliz bajo la luz del sol, <span class="syl">SA</span>-mi escucha una voz alegre en las ramas altas de un árbol frutal. ¡Es la ardilla <span class="syl">SAY</span>-ri, saltando con agilidad entre brillantes manzanas!`,
+        img: "assets/escena-2.jpeg",
+        audio: "assets/escena-2.MP3",
+        emoji: "🌳🐿️🍎"
+      },
+      {
+        badge: "Escena 3 de 9",
+        title: "Los saltos de las sílabas",
+        html: `—¡Hola, Sami! —dice la ardilla <span class="syl">SAY</span>-ri—. Para pasar por este sendero y ganar deliciosas manzanas, jugaremos a «Los saltos de las sílabas». Separemos la palabra mágica dando palmadas: <span class="syl">A</span>-<span class="syl">MIS</span>-<span class="syl">TAD</span>. ¿Nos ayudas a aplaudir? <span class="syl">A</span>... <span class="syl">MIS</span>... <span class="syl">TAD</span>. ¡Son tres palmadas!`,
+        img: "assets/escena-3.jpeg",
+        audio: "assets/escena-3.MP3",
+        emoji: "🐿️👏🐰"
+      },
+      {
+        badge: "Escena 4 de 9",
+        title: "El regalo de Sayri",
+        html: `¡Excelente trabajo! <span class="syl">A</span>-<span class="syl">MIS</span>-<span class="syl">TAD</span> tiene tres sílabas. <span class="syl">SAY</span>-ri le regala una deliciosa manzana a <span class="syl">SA</span>-mi. El conejito la guarda en su mochila, atraviesa un hermoso campo repleto de flores de colores y continúa entusiasmado su camino.`,
+        img: "assets/escena-4.jpeg",
+        audio: "assets/escena-4.MP3",
+        emoji: "🍎🌸🐰"
+      },
+      {
+        badge: "Escena 5 de 9",
+        title: "El río y el oso Illary",
+        html: `<span class="syl">SA</span>-mi continúa caminando hasta llegar a la orilla de un amplio río. Para cruzar hasta el otro lado, necesita avanzar paso a paso sobre unas piedras. Allí encuentra al amable oso <span class="syl">IL</span>-<span class="syl">LA</span>-ry, quien lo saluda desde la orilla.`,
+        img: "assets/escena-5.jpeg",
+        audio: "assets/escena-6.MP3",
+        emoji: "🐻🪨🌊"
+      },
+      {
+        badge: "Escena 6 de 9",
+        title: "Saltando por las piedras",
+        html: `—¡Hola, viajero! —dice el oso <span class="syl">IL</span>-<span class="syl">LA</span>-ry—. Para cruzar el río por las piedras debemos separar la palabra <span class="syl">MAN</span>-<span class="syl">ZA</span>-<span class="syl">NA</span> dando un salto por cada sílaba. ¡Ayúdanos a contar mientras saltamos! <span class="syl">MAN</span>... <span class="syl">ZA</span>... <span class="syl">NA</span>. ¡Tres saltos!`,
+        img: "assets/escena-6.jpeg",
+        audio: "assets/escena-7.MP3",
+        emoji: "🐻🦘🐰"
+      },
+      {
+        badge: "Escena 7 de 9",
+        title: "La puerta de la Ciudad de las Letras",
+        html: `¡Lo lograste! <span class="syl">MAN</span>-<span class="syl">ZA</span>-<span class="syl">NA</span> tiene tres sílabas. <span class="syl">SA</span>-mi cruza el río victorioso y llega al final del sendero, donde se alza la imponente puerta de la Ciudad de las Letras.`,
+        img: "assets/escena-7.jpeg",
+        audio: "assets/escena-8.MP3",
+        emoji: "🏰🚪🐰"
+      },
+      {
+        badge: "Escena 8 de 9",
+        title: "El último desafío dorado",
+        html: `La gran puerta dorada exige un último desafío para abrirse. Hay que separar toda la frase en sílabas: <span class="syl">LA</span> - <span class="syl">CIU</span> - <span class="syl">DAD</span> - <span class="syl">DE</span> - <span class="syl">LAS</span> - <span class="syl">LE</span> - <span class="syl">TRAS</span>. Aunque al principio parece difícil, <span class="syl">SA</span>-mi no se rinde. ¡Intenta con energía y da siete aplausos mágicos!`,
+        img: "assets/escena-8.jpeg",
+        audio: "assets/escena-9.MP3",
+        emoji: "✨👏🚪"
+      },
+      {
+        badge: "Escena 9 de 9",
+        title: "¡Reencuentro con Killa!",
+        html: `¡CLAC! La gran puerta se abre suavemente. Al otro lado aparece corriendo su hermana, la conejita <span class="syl">KIL</span>-la. ¡<span class="syl">KIL</span>-la y <span class="syl">SA</span>-mi se dan un fuerte e inolvidable abrazo llenos de felicidad!`,
+        img: "assets/escena-9.jpeg",
+        audio: "assets/escena-10.MP3",
+        emoji: "🐰💗🐰"
+      }
+    ];
+
+    const quizData = [
+      { q: "¿Quién salta entre las manzanas del árbol frutal?", options: ["La ardilla Sayri", "El oso Illary", "La conejita Killa"], answer: 0 },
+      { q: "¿Cuántas palmadas tiene A-MIS-TAD?", options: ["2 palmadas", "3 palmadas", "5 palmadas"], answer: 1 },
+      { q: "¿Qué palabra separa Sami con el oso Illary sobre las piedras?", options: ["MO-CHI-LA", "MAN-ZA-NA", "CA-MI-NO"], answer: 1 },
+      { q: "¿Cuántos aplausos mágicos pide la gran puerta dorada?", options: ["Tres aplausos", "Cinco aplausos", "Siete aplausos"], answer: 2 },
+      { q: "¿Quién aparece corriendo al abrirse la puerta?", options: ["Su hermana Killa", "La ardilla Sayri", "El oso Illary"], answer: 0 }
+    ];
+
+    const completeWords = [
+      { emoji: "🐿️", prompt: "A - ___ - TAD", options: ["MIS", "MAN", "SOL"], answer: "MIS" },
+      { emoji: "🍎", prompt: "___ - ZA - NA", options: ["KI", "MAN", "LA"], answer: "MAN" },
+      { emoji: "🐰", prompt: "SA - ___", options: ["MI", "TO", "PA"], answer: "MI" },
+      { emoji: "🐻", prompt: "IL - ___ - RY", options: ["LA", "MA", "SA"], answer: "LA" }
+    ];
+
+    const orderWords = [
+      { emoji: "👏", target: ["A", "MIS", "TAD"] },
+      { emoji: "🍎", target: ["MAN", "ZA", "NA"] },
+      { emoji: "🐰", target: ["KI", "LLA"] },
+      { emoji: "🏰", target: ["CIU", "DAD"] }
+    ];
+
+    const countWords = [
+      { emoji: "👏", word: "A - MIS - TAD", answer: 3 },
+      { emoji: "🍎", word: "MAN - ZA - NA", answer: 3 },
+      { emoji: "✨", word: "LA - CIU - DAD - DE - LAS - LE - TRAS", answer: 7 },
+      { emoji: "🐰", word: "KIL - LA", answer: 2 }
+    ];
+
+    const oddWords = [
+      { emoji: "👏", hint: "Palabra mágica: A - MIS - TAD", options: ["A", "MIS", "TAD", "SOL"], answer: "SOL" },
+      { emoji: "🍎", hint: "Fruta del cuento: MAN - ZA - NA", options: ["MAN", "ZA", "NA", "RÍO"], answer: "RÍO" },
+      { emoji: "🐻", hint: "Oso del río: IL - LA - RY", options: ["IL", "LA", "RY", "PAZ"], answer: "PAZ" },
+      { emoji: "🏰", hint: "Meta del viaje: CIU - DAD", options: ["CIU", "DAD", "FLOR"], answer: "FLOR" }
+    ];
+
+    let stars = 0, currentScene = 0, currentQuiz = 0;
+    let compIndex = 0, orderIndex = 0, countIndex = 0, oddIndex = 0, chosenOrder = [];
+    const sceneAudio = document.getElementById("sceneAudio");
+    const fullStoryAudio = document.getElementById("fullStoryAudio");
+
+    function renderCoverFallback() {
+      document.getElementById("heroArt").innerHTML = `
+        <svg viewBox="0 0 280 260" width="260" xmlns="http://www.w3.org/2000/svg" aria-label="Sami el conejito con su mapa">
+          <circle cx="140" cy="135" r="112" fill="#FFF3B0" />
+          <circle cx="52" cy="52" r="18" fill="#4ECDC4" opacity="0.6" />
+          <circle cx="232" cy="60" r="14" fill="#FF6B6B" opacity="0.6" />
+          <ellipse cx="110" cy="66" rx="18" ry="48" transform="rotate(-12 110 66)" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4" />
+          <ellipse cx="170" cy="66" rx="18" ry="48" transform="rotate(12 170 66)" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4" />
+          <ellipse cx="111" cy="70" rx="8" ry="30" transform="rotate(-12 111 70)" fill="#FFCCD5" />
+          <ellipse cx="169" cy="70" rx="8" ry="30" transform="rotate(12 169 70)" fill="#FFCCD5" />
+          <circle cx="140" cy="144" r="62" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4" />
+          <circle cx="118" cy="136" r="8" fill="#2D3142" />
+          <circle cx="162" cy="136" r="8" fill="#2D3142" />
+          <circle cx="121" cy="133" r="3" fill="#fff" />
+          <circle cx="165" cy="133" r="3" fill="#fff" />
+          <ellipse cx="140" cy="152" rx="8" ry="6" fill="#FF8FA3" />
+          <path d="M126 164 Q140 176 154 164" stroke="#2D3142" stroke-width="4" fill="none" stroke-linecap="round" />
+          <rect x="82" y="196" width="116" height="44" rx="12" fill="#845EC2" />
+          <rect x="90" y="202" width="100" height="32" rx="7" fill="#FFFFFF" />
+          <line x1="140" y1="202" x2="140" y2="234" stroke="#CBD5E1" stroke-width="3" />
+          <text x="115" y="223" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#FF6B6B">SA-MI</text>
+          <text x="165" y="223" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#2EA89F">KIL-LA</text>
+        </svg>`;
+    }
+
+    function addStars(n) {
+      stars += n;
+      document.getElementById("starCount").textContent = stars;
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const colors = ["#ff6b6b", "#4ecdc4", "#ffd93d", "#845ec2", "#4ade80"];
+      for (let i = 0; i < 24; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = 1.5 + Math.random() * 1.2 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 2700);
+      }
+    }
+
+    function showSection(id, options = {}) {
+      if (id !== "cuento") stopSceneAudio();
+      if (id !== "audio") stopFullStoryAudio();
+
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (id === "cuento" && options.autoplay) {
+        playCurrentSceneAudio();
+      }
+    }
+
+    function renderScene(autoplay = false) {
+      const scene = storyScenes[currentScene];
+      document.getElementById("sceneBadge").textContent = scene.badge;
+      document.getElementById("sceneTitle").textContent = scene.title;
+      document.getElementById("sceneBody").innerHTML = scene.html;
+
+      const box = document.getElementById("storyImage");
+      box.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = scene.img;
+      img.alt = scene.title;
+      img.onerror = () => {
+        box.innerHTML = `
+          <div class="fallback-art">
+            <div class="emojis">${scene.emoji}</div>
+            <div class="hint">Guarda tu foto en ${scene.img} para verla aquí</div>
+          </div>`;
+      };
+      box.appendChild(img);
+
+      sceneAudio.pause();
+      sceneAudio.src = scene.audio;
+      sceneAudio.load();
+      document.getElementById("sceneAudioStatus").textContent = "Listo para reproducir.";
+
+      document.getElementById("prevBtn").disabled = currentScene === 0;
+      document.getElementById("nextBtn").disabled = currentScene === storyScenes.length - 1;
+
+      const dots = document.getElementById("storyDots");
+      dots.innerHTML = "";
+      storyScenes.forEach((_, i) => {
+        const d = document.createElement("button");
+        d.className = "dot" + (i === currentScene ? " active" : "");
+        d.onclick = () => {
+          currentScene = i;
+          renderScene(true);
+        };
+        dots.appendChild(d);
+      });
+
+      if (autoplay) {
+        playCurrentSceneAudio();
+      }
+    }
+
+    function changeScene(step) {
+      const next = currentScene + step;
+      if (next >= 0 && next < storyScenes.length) {
+        currentScene = next;
+        renderScene(true);
+      }
+    }
+
+    async function playCurrentSceneAudio() {
+      stopFullStoryAudio();
+      try {
+        await sceneAudio.play();
+      } catch {
+        document.getElementById("sceneAudioStatus").textContent =
+          `Pulsa reproducir para escuchar ${storyScenes[currentScene].audio}.`;
+      }
+    }
+
+    function stopSceneAudio() {
+      sceneAudio.pause();
+      sceneAudio.currentTime = 0;
+      document.getElementById("sceneAudioStatus").textContent = "⏹ Detenido.";
+    }
+
+    sceneAudio.addEventListener("play", () => {
+      stopFullStoryAudio();
+      document.getElementById("sceneAudioStatus").textContent =
+        `🎵 Reproduciendo ${storyScenes[currentScene].badge}...`;
+    });
+
+    sceneAudio.addEventListener("ended", () => {
+      document.getElementById("sceneAudioStatus").textContent =
+        `✅ Terminó el audio de ${storyScenes[currentScene].badge}.`;
+    });
+
+    sceneAudio.addEventListener("error", () => {
+      document.getElementById("sceneAudioStatus").textContent =
+        `⚠️ No se encontró ${storyScenes[currentScene].audio}.`;
+    });
+
+    async function playFullStoryAudio() {
+      stopSceneAudio();
+      try {
+        await fullStoryAudio.play();
+      } catch {
+        document.getElementById("audioStatus").textContent =
+          "Pulsa reproducir para escuchar assets/audio-samy.mpeg.";
+      }
+    }
+
+    function stopFullStoryAudio() {
+      fullStoryAudio.pause();
+      fullStoryAudio.currentTime = 0;
+      document.getElementById("waveBars").classList.remove("playing");
+      document.getElementById("audioStatus").textContent = "⏹ Detenido.";
+    }
+
+    fullStoryAudio.addEventListener("play", () => {
+      stopSceneAudio();
+      document.getElementById("waveBars").classList.add("playing");
+      document.getElementById("audioStatus").textContent = "🎵 Reproduciendo el cuento completo...";
+    });
+
+    fullStoryAudio.addEventListener("pause", () => {
+      document.getElementById("waveBars").classList.remove("playing");
+    });
+
+    fullStoryAudio.addEventListener("ended", () => {
+      document.getElementById("waveBars").classList.remove("playing");
+      document.getElementById("audioStatus").textContent = "✅ ¡Audio completo terminado!";
+    });
+
+    fullStoryAudio.addEventListener("error", () => {
+      document.getElementById("waveBars").classList.remove("playing");
+      document.getElementById("audioStatus").textContent =
+        "⚠️ No se encontró assets/audio-samy.mpeg.";
+    });
+
+    document.getElementById("audioUpload").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      fullStoryAudio.src = URL.createObjectURL(file);
+      document.getElementById("audioStatus").textContent = `🎵 Audio completo cargado: ${file.name}`;
+    });
+
+    function renderQuiz() {
+      const item = quizData[currentQuiz];
+      document.getElementById("quizProgress").textContent = `Pregunta ${currentQuiz + 1} de ${quizData.length}`;
+      document.getElementById("quizQuestion").textContent = item.q;
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("nextQuizBtn").style.display = "none";
+      document.getElementById("restartQuizBtn").style.display = "none";
+
+      const opts = document.getElementById("quizOptions");
+      opts.innerHTML = "";
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => checkQuiz(btn, i);
+        opts.appendChild(btn);
+      });
+    }
+
+    function checkQuiz(btn, index) {
+      const item = quizData[currentQuiz];
+      const all = document.querySelectorAll("#quizOptions .opt-btn");
+      all.forEach(b => b.disabled = true);
+      if (index === item.answer) {
+        btn.classList.add("correct");
+        document.getElementById("quizFeedback").textContent = "🎉 ¡Muy bien! Ganaste 1 estrella.";
+        addStars(1);
+      } else {
+        btn.classList.add("wrong");
+        all[item.answer].classList.add("correct");
+        document.getElementById("quizFeedback").textContent = "💪 ¡Casi! La respuesta correcta está en verde.";
+      }
+      if (currentQuiz < quizData.length - 1) document.getElementById("nextQuizBtn").style.display = "inline-flex";
+      else document.getElementById("restartQuizBtn").style.display = "inline-flex";
+    }
+
+    function nextQuestion() { currentQuiz++; renderQuiz(); }
+    function restartQuiz() { currentQuiz = 0; renderQuiz(); }
+
+    function switchGame(type) {
+      const map = {
+        complete: "gameComplete",
+        order: "gameOrder",
+        count: "gameCount",
+        odd: "gameOdd"
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+      document.getElementById(map[type]).style.display = "block";
+      document.querySelectorAll(".games-tabs .btn").forEach(btn => {
+        btn.classList.toggle("active-game", btn.dataset.game === type);
+      });
+    }
+
+    function renderCompleteGame() {
+      const w = completeWords[compIndex];
+      document.getElementById("compEmoji").textContent = w.emoji;
+      document.getElementById("compWord").textContent = w.prompt;
+      document.getElementById("compFeedback").textContent = "";
+      const row = document.getElementById("compChoices");
+      row.innerHTML = "";
+      w.options.forEach(syl => {
+        const b = document.createElement("button");
+        b.className = "syllable-tile";
+        b.textContent = syl;
+        b.onclick = () => {
+          if (syl === w.answer) {
+            document.getElementById("compWord").textContent = w.prompt.replace("___", syl);
+            document.getElementById("compFeedback").textContent = "🌟 ¡Correcto! Ganaste 1 estrella.";
+            addStars(1);
+          } else {
+            document.getElementById("compFeedback").textContent = "😅 Intenta con otra sílaba.";
+          }
+        };
+        row.appendChild(b);
+      });
+    }
+
+    function nextCompleteWord() { compIndex = (compIndex + 1) % completeWords.length; renderCompleteGame(); }
+
+    function renderOrderGame() {
+      const w = orderWords[orderIndex];
+      chosenOrder = [];
+      document.getElementById("orderEmoji").textContent = w.emoji;
+      document.getElementById("orderFeedback").textContent = "";
+      document.getElementById("orderSlots").innerHTML = "";
+
+      const shuffled = [...w.target].sort(() => Math.random() - 0.5);
+      const row = document.getElementById("orderChoices");
+      row.innerHTML = "";
+      shuffled.forEach(syl => {
+        const b = document.createElement("button");
+        b.className = "syllable-tile";
+        b.textContent = syl;
+        b.onclick = () => {
+          b.classList.add("used");
+          chosenOrder.push(syl);
+          updateOrderSlots();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    function updateOrderSlots() {
+      const slots = document.getElementById("orderSlots");
+      slots.innerHTML = "";
+      chosenOrder.forEach(syl => {
+        const chip = document.createElement("span");
+        chip.className = "slot-chip";
+        chip.textContent = syl;
+        slots.appendChild(chip);
+      });
+      const target = orderWords[orderIndex].target;
+      if (chosenOrder.length === target.length) {
+        if (chosenOrder.join("-") === target.join("-")) {
+          document.getElementById("orderFeedback").textContent = `🎉 ¡Excelente! Formaste ${target.join("-")}.`;
+          addStars(1);
+        } else {
+          document.getElementById("orderFeedback").textContent = "🔄 Casi... presiona Borrar e intenta de nuevo.";
+        }
+      }
+    }
+
+    function resetOrderWord() { renderOrderGame(); }
+    function nextOrderWord() { orderIndex = (orderIndex + 1) % orderWords.length; renderOrderGame(); }
+
+    function renderCountGame() {
+      const item = countWords[countIndex];
+      document.getElementById("countEmoji").textContent = item.emoji;
+      document.getElementById("countWord").textContent = item.word;
+      document.getElementById("countFeedback").textContent = "";
+      const row = document.getElementById("countChoices");
+      row.innerHTML = "";
+      [2, 3, 5, 7].forEach(num => {
+        const b = document.createElement("button");
+        b.className = "syllable-tile";
+        b.textContent = `${num}`;
+        b.onclick = () => {
+          if (num === item.answer) {
+            document.getElementById("countFeedback").textContent = `👏 ¡Muy bien! Tiene ${num}. Ganaste 1 estrella.`;
+            addStars(1);
+          } else {
+            document.getElementById("countFeedback").textContent = "😅 Cuenta las sílabas de nuevo.";
+          }
+        };
+        row.appendChild(b);
+      });
+    }
+
+    function nextCountWord() { countIndex = (countIndex + 1) % countWords.length; renderCountGame(); }
+
+    function renderOddGame() {
+      const item = oddWords[oddIndex];
+      document.getElementById("oddEmoji").textContent = item.emoji;
+      document.getElementById("oddHint").textContent = item.hint;
+      document.getElementById("oddFeedback").textContent = "";
+      const row = document.getElementById("oddChoices");
+      row.innerHTML = "";
+      item.options.forEach(syl => {
+        const b = document.createElement("button");
+        b.className = "syllable-tile";
+        b.textContent = syl;
+        b.onclick = () => {
+          if (syl === item.answer) {
+            document.getElementById("oddFeedback").textContent = `🕵️ ¡Atrapaste a "${syl}"! Ganaste 1 estrella.`;
+            addStars(1);
+          } else {
+            document.getElementById("oddFeedback").textContent = "😅 Esa sí pertenece al cuento.";
+          }
+        };
+        row.appendChild(b);
+      });
+    }
+
+    function nextOddWord() { oddIndex = (oddIndex + 1) % oddWords.length; renderOddGame(); }
+
+    renderScene(false);
+    renderQuiz();
+    renderCompleteGame();
+    renderOrderGame();
+    renderCountGame();
+    renderOddGame();
+  </script>
+</body>
+</html>
